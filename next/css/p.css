@@ -155,3 +155,19 @@ a.row:hover h3 { color: var(--blue-ink); }
 .wm { display: block; line-height: 0; }
 .wm img { height: 40px; width: auto; }
 @media (min-width: 860px) { .wm img { height: 46px; } }
+
+/* Header shapes: crossing blue and charcoal wedges on the right of the bar, bleeding off the edge. The phone number
+   sits on the charcoal. The logo keeps its own proportions at every width (never squeezed by the row). */
+.top { overflow: hidden; }
+.bar { position: relative; z-index: 1; }
+.wm { flex: none; }
+.wm img { height: 36px !important; width: auto !important; max-width: none; }
+.geo { position: absolute; top: 0; right: 0; height: 66px; width: calc(100% - 204px); display: block; }
+.g-blue { fill: var(--blue); } .g-char { fill: var(--ink); }
+.call { color: #fff; }
+.call:hover { color: #bfe6f7; }
+@media (min-width: 860px) {
+  .wm img { height: 44px !important; }
+  .geo { height: 74px; width: max(340px, calc((100vw - 1160px) / 2 + 300px)); }
+  .nav { margin-right: 200px; }
+}
