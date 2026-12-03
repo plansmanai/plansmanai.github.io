@@ -108,7 +108,7 @@ a.row:hover h3 { color: var(--blue-ink); }
 .who { background: var(--tint); }
 .lic { margin-top: 1.4rem; border-top: 1.5px solid var(--ink); }
 .lic div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
-.lic dt { color: var(--grey); } .lic dd { font-weight: 600; margin: 0; }
+.lic dt { color: var(--grey); } .lic dd { font-weight: 600; margin: 0; text-align: right; }
 @media (min-width: 860px) { .who-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; } .who .lede { margin-top: 0; } }
 
 /* work cards */
