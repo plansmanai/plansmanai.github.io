@@ -57,6 +57,7 @@ h1 span { color: var(--blue); }
 /* photos: a picture with a small two-part caption under it */
 .shot img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tint); }
 .shot figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .5rem; }
+.shot .stack { display: grid; gap: .5rem; }
 .shot.drawing img { object-fit: contain; background: #fff; border: 1px solid var(--rule); }
 .hero-pic { margin: 1.8rem calc(var(--gut-r) * -1) 0 calc(var(--gut) * -1); }
 .hero-pic figcaption { padding-left: var(--gut); padding-right: var(--gut-r); }
