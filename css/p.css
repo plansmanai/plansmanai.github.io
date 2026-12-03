@@ -197,6 +197,24 @@ a.row:hover h3 { color: var(--blue-ink); }
 .ps-file-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .9rem; border: 1px solid #B9BEC3; font-size: .9rem; font-weight: 600; color: var(--blue-ink); text-decoration: none; }
 .ps-file-btn svg { width: 16px; height: 16px; fill: currentColor; }
 .ps-file-size { font-weight: 400; color: var(--grey); font-size: .78rem; }
+/* the second level: the last four digits of a phone on the job open the rest of it */
+.ps-pin .ps-sec-label { display: block; }
+.ps-pin-row { display: flex; gap: .6rem; align-items: stretch; }
+.ps-pin-row input { width: 7.5em; min-width: 0; font: 500 1.2rem "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .3em; text-align: center; color: var(--ink); background: #fff; border: 1px solid #B9BEC3; border-radius: 0; padding: .65rem .5rem; }
+.ps-pin-row input:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
+.ps-pin-row button { font: 700 1rem "Inter Tight", system-ui, sans-serif; color: #fff; background: var(--ink); border: 0; border-radius: 0; padding: .65rem 1.4rem; cursor: pointer; }
+.ps-pin-row button:disabled, .ps-pin-row input:disabled { background: #9aa0a6; color: #fff; cursor: default; }
+.ps-pin-hint { font-size: .88rem; color: var(--grey); margin-top: .5rem; }
+.ps-pin-msg { font-size: .95rem; font-weight: 600; color: #A3341F; margin-top: .4rem; }
+.ps-pin-msg:empty { display: none; }
+.ps-pin-msg a { color: inherit; }
+.ps-how { font-weight: 700; }
+.ps-latest-msg { min-width: 0; overflow-wrap: anywhere; }
+.ps-sent-files { display: block; font-size: .85rem; color: var(--grey); margin-top: .15rem; overflow-wrap: anywhere; }
+.ps-row { font-size: .98rem; line-height: 1.5; margin: .4rem 0; }
+.ps-row .ps-latest-date { display: inline-block; min-width: 5.2em; }
+.ps-link { font-weight: 600; white-space: nowrap; margin-left: .3rem; }
+.ps-for { font-size: .82rem; color: var(--grey); }
 /* on a phone the ten phase names cannot sit side by side: only the current one is named */
 @media (max-width: 699px) { .ps-step-label { display: none; } .ps-step.active .ps-step-label { display: block; white-space: nowrap; max-width: none; } .ps-timeline { min-height: 2.6rem; } .ps-tooltip { display: none !important; } }
 
