@@ -52,8 +52,6 @@ h1 span { color: var(--blue); }
 .btn { display: block; width: 100%; text-align: center; margin-top: 1.6rem; padding: 1.05rem 1.6rem; background: var(--blue); color: #fff; text-decoration: none; font: 600 1.05rem "Inter Tight", system-ui, sans-serif; border: 0; cursor: pointer; transition: background .15s; }
 .btn:hover, .btn:focus-visible { background: var(--blue-ink); }
 .btn.inline { display: inline-block; width: auto; min-width: 14rem; }
-.orcall { margin-top: .8rem; text-align: center; color: var(--grey); font-size: .95rem; }
-.orcall a { color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
 /* photos: a picture with a small two-part caption under it */
 .shot img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--tint); }
 .shot figcaption { display: flex; justify-content: space-between; gap: 1rem; padding-top: .5rem; }
@@ -69,7 +67,7 @@ h1 span { color: var(--blue); }
   .hero-grid h1 { font-size: clamp(3rem, 5vw, 4.4rem); margin-top: 1rem; }
   .hero-pic { margin: 0; } .hero-pic figcaption { padding-inline: 0; }
   .hero-cta { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.8rem; }
-  .hero-cta .btn { width: auto; min-width: 13rem; margin-top: 0; } .orcall { margin-top: 0; }
+  .hero-cta .btn { width: auto; min-width: 13rem; margin-top: 0; }
   .hero > .wrap > .facts { margin-top: 3rem; }
   .lede { font-size: 1.2rem; }
 }

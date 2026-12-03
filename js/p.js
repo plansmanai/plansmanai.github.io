@@ -1,4 +1,4 @@
-/* PLANSMAN 2026: the Get a price form. No server yet: it opens the visitor's own email with the answers filled in. */
+/* PLANSMAN 2026: the Get pricing form. No server yet: it opens the visitor's own email with the answers filled in. */
 (function () {
   var form = document.querySelector('form[data-mailto]');
   if (!form) return;
