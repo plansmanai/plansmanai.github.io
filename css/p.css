@@ -26,7 +26,7 @@ a { color: inherit; }
 .tabs a { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--grey); padding: .45rem 0 .3rem; border-bottom: 1.5px solid transparent; white-space: nowrap; }
 .tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--blue); }
 .tabs a:hover { color: var(--ink); }
-.tabs a:last-child { color: var(--blue-ink); margin-left: auto; }
+.tabs a:last-child { color: var(--blue-ink); font-weight: 700; margin-left: auto; }
 .tabs .wide { display: none; }
 @media (min-width: 860px) {
   .top { top: 0; }
