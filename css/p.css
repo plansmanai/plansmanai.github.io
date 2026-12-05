@@ -19,6 +19,9 @@ a { color: inherit; }
 .top .wrap { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 44px 38px; align-items: center; }
 .wm { justify-self: start; font-weight: 700; font-size: 1.3rem; line-height: 1; letter-spacing: .01em; text-decoration: none; color: var(--ink); padding: .4rem 0; }
 .wm span { color: var(--blue); }
+/* his logo (5 Dec 2026), a picture 8 times as wide as it is tall: sized by its height */
+.wm img { display: block; width: min(176px, 100%); height: auto; }   /* 22px tall; narrower on a very small phone */
+.wm { min-width: 0; } .top .wrap { column-gap: .9rem; }
 .wm { grid-area: 1 / 1; } .top .call { grid-area: 1 / 2; } .tabs { grid-row: 2; }
 .top .call { font: 600 .98rem "Inter Tight", system-ui, sans-serif; color: var(--ink); text-decoration: none; }
 .top .call:hover { color: var(--blue-ink); }
@@ -32,10 +35,14 @@ a { color: inherit; }
   .top { top: 0; }
   .top .wrap { display: flex; min-height: 72px; column-gap: 2.2rem; }
   .wm { font-size: 2.3rem; margin-right: auto; }   /* his markup of the PC page, 4 Dec 2026: "bigger" (it was 1.65rem) */
+  .wm { flex: none; }
+  .wm img { height: 34px; width: auto; }
   .tabs { gap: 2.2rem; border-top: 0; }
   .tabs a:last-child { margin-left: 0; }
   .tabs .wide { display: inline; }
 }
+/* just past the phone layout the row is tight: the logo a little smaller so it is never squeezed out of shape */
+@media (min-width: 860px) and (max-width: 1040px) { .wm img { height: 28px; } }
 
 /* hero */
 .hero { padding-block: 1.6rem 2.6rem; }
