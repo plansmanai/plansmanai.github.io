@@ -31,7 +31,7 @@ a { color: inherit; }
 @media (min-width: 860px) {
   .top { top: 0; }
   .top .wrap { display: flex; min-height: 72px; column-gap: 2.2rem; }
-  .wm { font-size: 1.65rem; margin-right: auto; }
+  .wm { font-size: 2.3rem; margin-right: auto; }   /* his markup of the PC page, 4 Dec 2026: "bigger" (it was 1.65rem) */
   .tabs { gap: 2.2rem; border-top: 0; }
   .tabs a:last-child { margin-left: 0; }
   .tabs .wide { display: inline; }
@@ -63,7 +63,8 @@ h1 span { color: var(--blue); }
 @media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; gap: 2rem; } }
 @media (min-width: 860px) {
   .hero { padding-block: 2.2rem 4rem; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3.5rem; align-items: center; }
+  /* the picture takes the larger share (his markup of the PC page, 4 Dec 2026: "larger"; it was 1fr 1.05fr) */
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 3rem; align-items: center; }
   .hero-grid h1 { font-size: clamp(3rem, 5vw, 4.4rem); margin-top: 1rem; }
   .hero-pic { margin: 0; } .hero-pic figcaption { padding-inline: 0; }
   .hero-cta { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.8rem; }
