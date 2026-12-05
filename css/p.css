@@ -156,6 +156,9 @@ a.row:hover h3 { color: var(--blue-ink); }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
 .form .btn { margin-top: .4rem; }
 .form-note { color: var(--ink); font-size: .95rem; }
+.form-need { color: var(--grey); font-size: .9rem; }
+.form [aria-invalid="true"] { border-color: #B3261E; box-shadow: inset 3px 0 0 #B3261E; }
+.form-note.bad { color: #B3261E; font-weight: 600; }
 .direct { border-top: 1.5px solid var(--ink); padding-top: 1rem; }
 .bigline { display: block; font-size: clamp(1.3rem, 5.6vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; text-decoration: none; margin-top: .5rem; overflow-wrap: anywhere; }
 .bigline:hover { color: var(--blue-ink); }
