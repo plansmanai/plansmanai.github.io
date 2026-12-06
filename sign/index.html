@@ -19,7 +19,7 @@
    when the form is the signer's own to complete, then one panel to sign in. It can do four things, each only with the
    link's own token: open, read a page, finish, and keep the finished copy (db/094, db/098). The source is
    app/sign.html in P4; app/build_sign.py writes it into the plansman.com site as /sign/. */
-:root { --bg: #f4f3ef; --paper: #ffffff; --fg: #121311; --muted: #6d6c66; --rule: #d9d8d2; --mark: #c8501e;
+:root { --bg: #F5F7F8; --paper: #FFFFFF; --fg: #2B2B2B; --muted: #626262; --rule: #DADDE0; --mark: #0196D6;
   --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Instrument Serif", Georgia, "Times New Roman", serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -41,22 +41,22 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 6vw, 
 /* cursor: pointer, not a crosshair: an iPhone only sends a tap on a plain picture to the page when it is marked as something to tap */
 .pg.aim, .pg.aim img.sheet { cursor: pointer; }
 .pg.aim { outline: 2px solid var(--mark); outline-offset: -2px; }
-.spot { position: absolute; border: 1.5px solid var(--mark); background: rgba(200, 80, 30, .09); display: flex; align-items: flex-end; overflow: hidden; cursor: pointer; }
+.spot { position: absolute; border: 1.5px solid var(--mark); background: rgba(1, 150, 214, .09); display: flex; align-items: flex-end; overflow: hidden; cursor: pointer; }
 .spot i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 9px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; background: var(--mark); color: #fff; padding: 2px 4px; white-space: nowrap; }
 .spot img { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: left bottom; }
 .spot span { font-family: Helvetica, Arial, sans-serif; color: #000; padding: 0 0 1px 2px; white-space: nowrap; line-height: 1; }
 .spot.done { border-color: transparent; background: none; } .spot.done i { display: none; }
 /* a box to type in: a quiet tint on the form's own line, with no tag on it (the form prints what the line is for) */
-.spot.k-text { border-width: 1px; border-color: rgba(200, 80, 30, .55); background: rgba(200, 80, 30, .07); }
-.spot.k-text.done { border-color: rgba(200, 80, 30, .25); background: rgba(200, 80, 30, .03); }
+.spot.k-text { border-width: 1px; border-color: rgba(1, 150, 214, .55); background: rgba(1, 150, 214, .07); }
+.spot.k-text.done { border-color: rgba(1, 150, 214, .25); background: rgba(1, 150, 214, .03); }
 .spot.k-text.need:not(.done) { border-width: 2px; border-color: var(--mark); }
 /* a box to tick: small on the paper, so the finger gets a larger place to land */
 .spot.k-check { overflow: visible; align-items: center; justify-content: center; border-width: 1px; }
 .spot.k-check::before { content: ''; position: absolute; inset: -9px; }
 .spot.k-check span { padding: 0; font-weight: 700; }
-.spot.k-check.done { border-color: rgba(200, 80, 30, .35); }
+.spot.k-check.done { border-color: rgba(1, 150, 214, .35); }
 /* a place that is the signer's to use or leave: dashed until it is used */
-.spot.opt:not(.done) { border-style: dashed; background: rgba(200, 80, 30, .04); }
+.spot.opt:not(.done) { border-style: dashed; background: rgba(1, 150, 214, .04); }
 .spot.opt:not(.done) i { background: none; color: var(--mark); padding: 1px 3px; font-size: 8px; }
 /* something the signer put on the page themselves: it can be dragged, and taken off */
 .spot.mine { overflow: visible; touch-action: none; border-style: dotted; }
