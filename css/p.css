@@ -234,11 +234,10 @@ a.row:hover h3 { color: var(--blue-ink); }
 .tb .cell { font-size: .95rem; }
 @media (min-width: 860px) { .tb .grid { grid-template-columns: 2fr 1fr 1.4fr 1fr 1fr; } .tb .cell { font-size: 1rem; } }
 
-/* Some of our clients (6 Dec 2026): one row of logos, wrapping on a phone. Each logo's height is set in the page
-   (--h, by its shape); --k scales the whole row up on a PC. */
+/* Some of our clients (6 Dec 2026): logos in even rows, 3 to a row on a phone and 6 on a PC; a short last row is
+   centred. Each logo's height is set in the page (--h, by its shape); --k scales the whole row up on a PC. */
 .clients { margin-top: 2.4rem; --k: 1; }
-.clients ul { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.4rem 2rem; }
-.clients li { display: flex; align-items: center; }
+.clients ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
+.clients li { flex: 0 0 33.333%; display: flex; align-items: center; justify-content: center; padding: 0 .5rem; min-height: 46px; }
 .clients img { display: block; height: calc(var(--h) * var(--k)); width: auto; max-width: 100%; opacity: .82; }
-@media (min-width: 860px) { .clients { --k: 1.1; } .clients ul { gap: 1.6rem 2.4rem; } }
-@media (min-width: 1100px) { .clients { --k: 1.2; } .clients ul { flex-wrap: nowrap; justify-content: space-between; gap: 1.2rem; } }   /* PC: all on one line */
+@media (min-width: 860px) { .clients { --k: 1.25; } .clients li { flex-basis: 16.666%; min-height: 60px; } .clients ul { row-gap: 2rem; } }
