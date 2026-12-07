@@ -245,3 +245,9 @@ a.row:hover h3 { color: var(--blue-ink); }
    width, with a fixed gap between: all 11 in one line on a full-width PC, wrapping centred on a narrower window. */
 @media (min-width: 860px) { .clients { --k: .8; } .clients ul { column-gap: 2.2rem; row-gap: 1.2rem; }
   .clients li { flex: 0 0 auto; padding: 0; min-height: 40px; } }
+
+/* Home: no empty band between the facts row and Scope of work (his markup, 6 Dec 2026). The facts' own bottom rule
+   is the divider, so the section below drops its top rule and most of its top space. */
+.hero.home-hero { padding-bottom: 0; }
+.sec.follows-facts { border-top: 0; padding-top: 1.8rem; }
+@media (min-width: 860px) { .sec.follows-facts { padding-top: 2.4rem; } }
