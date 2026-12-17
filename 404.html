@@ -12,6 +12,8 @@
   <nav class="tabs" aria-label="Main"><a href="/services.html">Services</a><a href="/work.html">Work</a><a href="/status/"><span class="wide">Project </span>Status</a><a href="/contact.html">Get pricing</a></nav>
   <a class="call" href="tel:+19498006106">949.800.6106</a>
 </div></header>
+<script>/* a phone types the address in lowercase, and this host tells capitals apart: /lbd goes to /LBD/ */
+if(/^\/lbd\/?$/i.test(location.pathname))location.replace("/LBD/"+location.search+location.hash);</script>
 <main id="main">
 <section class="hero short"><div class="wrap">
   <p class="mono sheetline"><span>Sheet A-9.9</span><span>Not found</span></p>
