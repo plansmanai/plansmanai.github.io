@@ -109,7 +109,7 @@
 var RATES = {
   small: 4000,       // small project: one wall out or one beam in
   base: 5000,        // every other job starts here
-  lightBase: 4000,   // a light remodel with no new construction starts here ("Light remodel is minimum 4,000")
+  lightBase: 4000,   // the least a light remodel with no new construction costs ("$3 a square foot with a $4,000 minimum")
   rush: 1500,        // expedite ("I charge $1,500 for that")
   slope: 1500,       // on a slope and involves any retaining ("an additional $1,500 as well")
   perNew: 6,         // per square foot of new construction, either floor
@@ -119,7 +119,7 @@ var RATES = {
   callNew: 1500,     // above this many new square feet: call
   callRemodel: 3000  // above this many remodeled square feet: call
 };
-var NAMES = { small: "Small project", base: "Starting fee", lightBase: "Starting fee, light remodel only", rush: "Expedite", slope: "Slope with retaining", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
+var NAMES = { small: "Small project", base: "Starting fee", lightBase: "Minimum, light remodel only", rush: "Expedite", slope: "Slope with retaining", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
   perLight: "$ per sq ft, light remodel", spread: "Range, percent", callNew: "Call above new sq ft", callRemodel: "Call above remodel sq ft" };
 var R = Object.assign({}, RATES);
 function $(id) { return document.getElementById(id); }
@@ -136,8 +136,9 @@ function work() {
   var n1 = num("new1"), n2 = num("new2"), r1 = num("rem1"), r2 = num("rem2"), nw = n1 + n2, rm = r1 + r2, low, high, call = false;
   if (small) { low = high = R.small + rush; }
   else {
-    var start = !nw && rm && !deep ? R.lightBase : R.base;
-    var t = start + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
+    // a light remodel with no new construction: $3 a foot, never under $4,000 (his words, below)
+    var t = !nw && rm && !deep ? Math.max(R.lightBase, rm * R.perLight)
+      : R.base + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
     low = round250(t) + rush + slope; high = round250(t * (1 + R.spread / 100)) + rush + slope;
     call = nw > R.callNew || rm > R.callRemodel;
   }
