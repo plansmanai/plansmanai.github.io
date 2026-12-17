@@ -10,6 +10,7 @@
 <style>
 /* The rough-price page (Lance, 17 Dec 2026: "add a page to plansman.com/LBD, and we'll work on it there").
    A builder types the size of a job and reads a rough range. Not linked from the site and not indexed.
+   HE DOES NOT WANT THE FORMULA SHOWN (same day): the page shows the fee only.
    THE NUMBERS ARE IN ONE PLACE: the RATES block in the script below. Adding #tune to the address shows them
    as boxes to try other numbers on this device only; a number is changed for everyone by changing RATES. */
 .rp { display: grid; gap: 2.2rem; padding-bottom: 3rem; }
@@ -30,6 +31,14 @@
 .rp-how li span:last-child { white-space: nowrap; font-weight: 600; }
 .rp-notes { margin: 1.1rem 0 0; padding-left: 1.1rem; color: var(--grey); font-size: .93rem; display: grid; gap: .3rem; }
 .rp-call { font-weight: 600; font-size: 1.15rem; margin: .5rem 0; }
+.rp-big { display: grid; gap: 1.6rem; }
+.rp-plus { justify-self: start; background: none; border: 0; padding: .2rem 0; cursor: pointer; color: var(--blue-ink); font: 600 1rem "Inter Tight", system-ui, sans-serif; }
+.rp-toggle { display: grid; grid-template-columns: 1fr 1fr; margin-top: .5rem; border: 1px solid #B9BEC3; }
+.rp-toggle label { display: block; cursor: pointer; }
+.rp-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
+.rp-toggle span { display: block; text-align: center; padding: .8rem .4rem; font: 600 1rem "Inter Tight", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--grey); }
+.rp-toggle input:checked + span { background: var(--blue); color: #fff; }
+.rp-toggle input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -2px; }
 .rp-tune { border: 1px dashed #B9BEC3; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .rp-tune[hidden], [hidden] { display: none !important; }
 .rp-tune p { grid-column: 1 / -1; }
@@ -48,27 +57,32 @@
 <section class="sec tight"><div class="wrap rp">
   <form class="form" id="f" novalidate onsubmit="return false">
     <fieldset><legend>What is the job?</legend><div class="pick">
-      <label><input type="radio" name="kind" value="add" checked>Addition, ADU or garage (new square footage)</label>
-      <label><input type="radio" name="kind" value="remodel">Remodel only, no new square footage</label>
-      <label><input type="radio" name="kind" value="small"><span>One small structural change <small>(take out or move a wall, add a beam)</small></span></label>
+      <label><input type="radio" name="kind" value="small"><span>Small project <small>(a kitchen remodel where one wall comes out or one beam goes in)</small></span></label>
+      <label><input type="radio" name="kind" value="full" checked><span>Addition, new construction or a larger remodel</span></label>
     </div></fieldset>
-    <label id="l-new">New square feet<input id="newsf" inputmode="numeric" placeholder="e.g. 400"></label>
-    <label id="l-rem">Remodeled square feet of the existing house<input id="remsf" inputmode="numeric" placeholder="e.g. 600, or leave blank"></label>
-    <fieldset id="l-depth"><legend>How deep is the remodel?</legend><div class="pick">
-      <label><input type="radio" name="depth" value="light" checked>Layout and finishes, walls mostly stay</label>
-      <label><input type="radio" name="depth" value="struct">Structural: bearing walls, beams or roof framing change</label>
-    </div></fieldset>
-    <fieldset id="l-extra"><legend>Any of these?</legend><div class="tick">
-      <label><input type="checkbox" id="x-story">Second story, or building over a garage</label>
-      <label><input type="checkbox" id="x-slope">Sloped lot or a retaining wall</label>
-    </div></fieldset>
+    <div id="big" class="rp-big">
+      <fieldset><legend>New construction</legend>
+        <label>First floor, square feet<input id="new1" inputmode="numeric" placeholder="0"></label>
+        <button type="button" class="rp-plus" data-open="w-new2">+ Second floor</button>
+        <label id="w-new2" hidden>Second floor, square feet<input id="new2" inputmode="numeric" placeholder="0"></label>
+      </fieldset>
+      <fieldset><legend>Remodel of the existing house</legend>
+        <label>First floor, square feet<input id="rem1" inputmode="numeric" placeholder="0"></label>
+        <button type="button" class="rp-plus" data-open="w-rem2">+ Second floor</button>
+        <label id="w-rem2" hidden>Second floor, square feet<input id="rem2" inputmode="numeric" placeholder="0"></label>
+        <div class="rp-toggle" role="group" aria-label="Kind of remodel">
+          <label><input type="radio" name="depth" value="light" checked><span>Light remodel</span></label>
+          <label><input type="radio" name="depth" value="struct"><span>Structural remodel</span></label>
+        </div>
+        <small id="depth-say"></small>
+      </fieldset>
+    </div>
     <div class="rp-tune" id="tune" hidden><p class="mono">Try other numbers (this device only)</p></div>
   </form>
   <div class="rp-out" aria-live="polite">
     <p class="mono">Rough fee, plans and engineering</p>
     <p class="rp-price" id="price">$5,000</p>
     <p id="sub"></p>
-    <ul class="rp-how" id="how"></ul>
     <ul class="rp-notes">
       <li>Includes design, architectural plans, structural engineering and every round of city corrections.</li>
       <li>Not included: the site visit to measure ($600), city fees, the Title 24 energy report, a soils report or survey if the city asks for one.</li>
@@ -85,85 +99,76 @@
   <div class="cell"><span class="mono">License</span>CA C 35814</div>
 </div></div></footer>
 <script>
-// THE NUMBERS. Lance, 17 Dec 2026: "$5,000 base plus $6 a square foot"; a wall or a beam alone "in the $3,500 to
-// $4,000 range". The remodel rates and the extras are a build session's starting guess from his 2025-26 jobs
-// (docs\research\pricing_2026-12-17.md in the P4 repository) and are his to change.
+// THE NUMBERS. Lance, 17 Dec 2026: "a $5,000 floor and then do $6 a square foot for both of them" (new and remodel),
+// a small project "basically like a $4,000 price", and "I don't want it to show the formula at all": the page shows
+// the fee only. The light remodel's rate, the range and the two "call" sizes are a build session's starting guess.
 var RATES = {
-  base: 5000,        // any job with new square footage
-  perNew: 6,         // per new square foot
-  smallLow: 3500,    // one small structural change, low
-  smallHigh: 4000,   // and high
-  remodelBase: 3750, // a remodel with no new square footage starts here
-  perLight: 1.5,     // per remodeled square foot, layout and finishes
-  perStruct: 3,      // per remodeled square foot, structural
-  story: 1500,       // second story or over a garage
-  slope: 1500,       // sloped lot or retaining wall
-  spread: 15,        // the range shown runs this many percent above the figure
+  small: 4000,       // small project: one wall out or one beam in
+  base: 5000,        // every other job starts here
+  perNew: 6,         // per square foot of new construction, either floor
+  perStruct: 6,      // per remodeled square foot, structural
+  perLight: 3,       // per remodeled square foot, light
+  spread: 15,        // the range shown runs this many percent above the figure (0 = one number)
   callNew: 1500,     // above this many new square feet: call
   callRemodel: 3000  // above this many remodeled square feet: call
 };
-var NAMES = { base: "Base, with new sq ft", perNew: "$ per new sq ft", smallLow: "Small job, low", smallHigh: "Small job, high",
-  remodelBase: "Base, remodel only", perLight: "$ per sq ft, light remodel", perStruct: "$ per sq ft, structural remodel",
-  story: "Second story", slope: "Slope / retaining wall", spread: "Range, percent", callNew: "Call above new sq ft", callRemodel: "Call above remodel sq ft" };
+var NAMES = { small: "Small project", base: "Starting fee", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
+  perLight: "$ per sq ft, light remodel", spread: "Range, percent", callNew: "Call above new sq ft", callRemodel: "Call above remodel sq ft" };
 var R = Object.assign({}, RATES);
 function $(id) { return document.getElementById(id); }
-function num(id) { var v = parseFloat(($(id).value || "").replace(/[^0-9.]/g, "")); return isFinite(v) && v > 0 ? v : 0; }
+function num(id) { var e = $(id); if (e.closest("[hidden]")) return 0; var v = parseFloat((e.value || "").replace(/[^0-9.]/g, "")); return isFinite(v) && v > 0 ? v : 0; }
 function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 function round250(n) { return Math.round(n / 250) * 250; }
 function val(name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
 
 function work() {
-  var kind = val("kind"), nw = kind === "add" ? num("newsf") : 0, rm = kind === "small" ? 0 : num("remsf");
-  var deep = val("depth") === "struct";
-  $("l-new").hidden = kind !== "add"; $("l-rem").hidden = kind === "small";
-  $("l-depth").hidden = kind === "small" || !(rm > 0 || kind === "remodel"); $("l-extra").hidden = kind === "small";
-  var lines = [], low, high, call = false;
-  if (kind === "small") {
-    low = R.smallLow; high = R.smallHigh; lines.push(["One small structural change", money(low) + " to " + money(high)]);
-  } else {
-    var t = 0;
-    if (kind === "add") { t += R.base; lines.push(["Base", money(R.base)]);
-      if (nw) { t += nw * R.perNew; lines.push([nw.toLocaleString() + " new sq ft at " + money(R.perNew), money(nw * R.perNew)]); } }
-    else { t += R.remodelBase; lines.push(["Base, remodel", money(R.remodelBase)]); }
-    if (rm) { var r = deep ? R.perStruct : R.perLight; t += rm * r;
-      lines.push([rm.toLocaleString() + " remodeled sq ft at $" + r.toFixed(2), money(rm * r)]); }
-    if ($("x-story").checked) { t += R.story; lines.push(["Second story or over a garage", money(R.story)]); }
-    if ($("x-slope").checked) { t += R.slope; lines.push(["Sloped lot or retaining wall", money(R.slope)]); }
+  var small = val("kind") === "small", deep = val("depth") === "struct";
+  $("big").hidden = small;
+  $("depth-say").textContent = deep ? "Bearing walls, beams or roof framing change." : "Layout and finishes. The structure mostly stays.";
+  var n1 = num("new1"), n2 = num("new2"), r1 = num("rem1"), r2 = num("rem2"), nw = n1 + n2, rm = r1 + r2, low, high, call = false;
+  if (small) { low = high = R.small; }
+  else {
+    var t = R.base + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
     low = round250(t); high = round250(t * (1 + R.spread / 100));
     call = nw > R.callNew || rm > R.callRemodel;
   }
-  $("how").innerHTML = "";
   if (call) {
     $("price").textContent = "Let's talk";
     $("sub").innerHTML = '<span class="rp-call">A job this size is priced by hand.</span> Call <a href="tel:+19498006106">949.800.6106</a> or send it below.';
+  } else if (!small && !nw && !rm) {
+    $("price").textContent = "From " + money(R.base);
+    $("sub").textContent = "Add the square footage to see the fee.";
   } else {
     $("price").textContent = low === high ? money(low) : money(low) + " to " + money(high);
-    $("sub").textContent = kind === "add" && !nw ? "Add the square footage to see the fee." : "";
-    lines.forEach(function (l) { var li = document.createElement("li"), a = document.createElement("span"), b = document.createElement("span");
-      a.textContent = l[0]; b.textContent = l[1]; li.appendChild(a); li.appendChild(b); $("how").appendChild(li); });
+    $("sub").textContent = "";
   }
-  var what = kind === "add" ? "Addition, ADU or garage" : kind === "remodel" ? "Remodel only" : "One small structural change";
-  var body = ["Project address: ", "", "Job: " + what];
-  if (nw) body.push("New square feet: " + nw);
-  if (rm) body.push("Remodeled square feet: " + rm + (deep ? " (structural)" : " (layout and finishes)"));
-  if (kind !== "small" && $("x-story").checked) body.push("Second story or over a garage");
-  if (kind !== "small" && $("x-slope").checked) body.push("Sloped lot or retaining wall");
+  var body = ["Project address: ", "", "Job: " + (small ? "Small project (one wall or one beam)" : "Addition, new construction or remodel")];
+  if (n1) body.push("New construction, first floor: " + n1 + " sq ft");
+  if (n2) body.push("New construction, second floor: " + n2 + " sq ft");
+  if (r1) body.push("Remodel, first floor: " + r1 + " sq ft");
+  if (r2) body.push("Remodel, second floor: " + r2 + " sq ft");
+  if (rm) body.push(deep ? "Structural remodel" : "Light remodel");
   body.push("Rough fee shown: " + $("price").textContent, "", "Description: ", "", "Photos or plans attached: ");
   $("send").href = "mailto:projects@plansman.com?subject=" + encodeURIComponent("Rough pricing request") + "&body=" + encodeURIComponent(body.join("\n"));
 }
+// "+ Second floor" opens its box, and takes it away again
+Array.prototype.forEach.call(document.querySelectorAll(".rp-plus"), function (b) {
+  b.addEventListener("click", function () { var w = $(b.dataset.open); w.hidden = !w.hidden;
+    b.textContent = (w.hidden ? "+" : "\u2212") + " Second floor"; if (!w.hidden) w.querySelector("input").focus(); work(); });
+});
 
 // #tune: the numbers as boxes, kept on this device only
 if (location.hash === "#tune") {
-  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates") || "{}")); } catch (e) {}
+  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates2") || "{}")); } catch (e) {}
   var box = $("tune"); box.hidden = false;
   Object.keys(RATES).forEach(function (k) {
     var l = document.createElement("label"), i = document.createElement("input");
     l.textContent = NAMES[k]; i.inputMode = "decimal"; i.value = R[k];
-    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates", JSON.stringify(R)); work(); } });
+    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates2", JSON.stringify(R)); work(); } });
     l.appendChild(i); box.appendChild(l);
   });
   var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Back to the page's numbers"; b.style.gridColumn = "1 / -1";
-  b.onclick = function () { localStorage.removeItem("rp-rates"); location.reload(); }; box.appendChild(b);
+  b.onclick = function () { localStorage.removeItem("rp-rates2"); location.reload(); }; box.appendChild(b);
 }
 window.addEventListener("hashchange", function () { location.reload(); });
 $("f").addEventListener("input", work); $("f").addEventListener("change", work); work();
