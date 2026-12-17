@@ -39,6 +39,16 @@
 .rp-toggle span { display: block; text-align: center; padding: .8rem .4rem; font: 600 1rem "Inter Tight", system-ui, sans-serif; letter-spacing: 0; text-transform: none; color: var(--grey); }
 .rp-toggle input:checked + span { background: var(--blue); color: #fff; }
 .rp-toggle input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: -2px; }
+/* the two categories are the loudest thing in the form (his word: "much bolder ... more visually obvious") */
+.rp .rp-cat { border-top: 4px solid var(--ink); padding-top: .9rem; }
+.rp .rp-cat legend { float: left; width: 100%; font: 700 1.7rem/1.1 "Inter Tight", system-ui, sans-serif; letter-spacing: -.01em; text-transform: none; color: var(--ink); margin: 0; }
+.rp .rp-cat legend + * { clear: both; }
+.rp-cat-say { font: 400 .95rem "Inter Tight", system-ui, sans-serif; color: var(--grey); margin: -.2rem 0 .3rem; }
+/* the fee, at the top from the moment they land, and it stays in sight while they fill the boxes in */
+.rp-top { position: sticky; top: 51px; z-index: 4; background: var(--ink); color: #fff; }
+.rp-top .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: .7rem; padding-bottom: .75rem; }
+.rp-top .mono { color: #C9CED3; }
+.rp-top b { font: 700 clamp(1.35rem, 5.5vw, 1.9rem)/1.1 "Inter Tight", system-ui, sans-serif; white-space: nowrap; }
 .rp-tune { border: 1px dashed #B9BEC3; padding: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
 .rp-tune[hidden], [hidden] { display: none !important; }
 .rp-tune p { grid-column: 1 / -1; }
@@ -49,6 +59,7 @@
   <a class="call" href="tel:+19498006106">949.800.6106</a>
 </div></header>
 <main id="main">
+<div class="rp-top" id="top-fee" aria-hidden="true"><div class="wrap"><span class="mono">Rough fee</span><b id="price2">From $4,000</b></div></div>
 <section class="hero short"><div class="wrap">
   <p class="mono sheetline"><span>Builders</span><span>Rough pricing</span></p>
   <h1>Price the plans <span>before you bid.</span></h1>
@@ -57,7 +68,7 @@
 <section class="sec tight"><div class="wrap rp">
   <form class="form" id="f" novalidate onsubmit="return false">
     <div id="big" class="rp-big">
-      <fieldset><legend>Remodel of the existing house</legend>
+      <fieldset class="rp-cat"><legend>Remodel</legend><p class="rp-cat-say">Square feet of the existing house being remodeled.</p>
         <label>First floor, square feet<input id="rem1" inputmode="numeric" placeholder="0"></label>
         <button type="button" class="rp-plus" data-open="w-rem2">+ Second floor</button>
         <label id="w-rem2" hidden>Second floor, square feet<input id="rem2" inputmode="numeric" placeholder="0"></label>
@@ -67,7 +78,7 @@
         </div>
         <small id="depth-say"></small>
       </fieldset>
-      <fieldset><legend>New construction</legend>
+      <fieldset class="rp-cat"><legend>New construction</legend><p class="rp-cat-say">Square feet being added or built new.</p>
         <label>First floor, square feet<input id="new1" inputmode="numeric" placeholder="0"></label>
         <button type="button" class="rp-plus" data-open="w-new2">+ Second floor</button>
         <label id="w-new2" hidden>Second floor, square feet<input id="new2" inputmode="numeric" placeholder="0"></label>
@@ -145,6 +156,7 @@ function work() {
     $("price").textContent = low === high ? money(low) : money(low) + " to " + money(high);
     $("sub").textContent = "";
   }
+  $("price2").textContent = $("price").textContent;
   var body = ["Project address: ", "", "Job: " + (nw && rm ? "Remodel and new construction" : nw ? "New construction" : "Remodel")];
   if (n1) body.push("New construction, first floor: " + n1 + " sq ft");
   if (n2) body.push("New construction, second floor: " + n2 + " sq ft");
@@ -175,6 +187,9 @@ if (location.hash === "#tune") {
   var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Back to the page's numbers"; b.style.gridColumn = "1 / -1";
   b.onclick = function () { localStorage.removeItem("rp-rates4"); location.reload(); }; box.appendChild(b);
 }
+// the fee bar sits right under the header, whatever height the header is
+function place() { $("top-fee").style.top = document.querySelector(".top").offsetHeight + "px"; }
+window.addEventListener("resize", place); place();
 window.addEventListener("hashchange", function () { location.reload(); });
 $("f").addEventListener("input", work); $("f").addEventListener("change", work); work();
 </script></body></html>
