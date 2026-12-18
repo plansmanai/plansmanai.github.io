@@ -84,9 +84,11 @@
         <label id="w-new2" hidden>Second floor, square feet<input id="new2" inputmode="numeric" placeholder="0"></label>
       </fieldset>
     </div>
-    <fieldset><legend>Does either apply?</legend><div class="tick">
+    <fieldset><legend>Add what applies</legend><div class="tick">
       <label id="w-slope"><input type="checkbox" id="x-slope"><span>Sloped site, with any retaining</span></label>
       <label><input type="checkbox" id="x-rush"><span>Expedite the project</span></label>
+      <label><input type="checkbox" id="x-permit"><span>Permitting: we submit and see it through the city</span></label>
+      <label><input type="checkbox" id="x-t24"><span>Title 24 energy report</span></label>
     </div></fieldset>
     <div class="rp-tune" id="tune" hidden><p class="mono">Try other numbers (this device only)</p></div>
   </form>
@@ -96,7 +98,7 @@
     <p id="sub"></p>
     <ul class="rp-notes">
       <li>Includes design, architectural plans, structural engineering and every round of city corrections.</li>
-      <li>Not included: the site visit to measure ($600), city fees, the Title 24 energy report, a soils report or survey if the city asks for one.</li>
+      <li>Not included: the site visit to measure ($600), city fees, a soils report or survey if the city asks for one.</li>
       <li>This is a rough number to bid with. We set a fixed price after the site visit.</li>
     </ul>
     <a class="btn" id="send" href="mailto:projects@plansman.com">Send us this project</a>
@@ -118,6 +120,8 @@ var RATES = {
   lightBase: 4000,   // the least a light remodel with no new construction costs ("$3 a square foot with a $4,000 minimum")
   rush: 1500,        // expedite ("I charge $1,500 for that")
   slope: 1500,       // on a slope and involves any retaining ("an additional $1,500 as well")
+  permit: 1000,      // permitting services ("permitting services for $1,000")
+  t24: 400,          // Title 24 ("Title 24 for $400")
   perNew: 6,         // per square foot of new construction, either floor
   perStruct: 6,      // per remodeled square foot, structural
   perLight: 3,       // per remodeled square foot, light
@@ -125,7 +129,7 @@ var RATES = {
   callNew: 1500,     // above this many new square feet: call
   callRemodel: 3000  // above this many remodeled square feet: call
 };
-var NAMES = { base: "Starting fee", lightBase: "Minimum, light remodel only", rush: "Expedite", slope: "Slope with retaining", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
+var NAMES = { base: "Starting fee", lightBase: "Minimum, light remodel only", rush: "Expedite", slope: "Slope with retaining", permit: "Permitting", t24: "Title 24", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
   perLight: "$ per sq ft, light remodel", spread: "Range, percent", callNew: "Call above new sq ft", callRemodel: "Call above remodel sq ft" };
 var R = Object.assign({}, RATES);
 function $(id) { return document.getElementById(id); }
@@ -137,20 +141,21 @@ function val(name) { var e = document.querySelector('input[name="' + name + '"]:
 function work() {
   var deep = val("depth") === "struct";   // the flat small-project choice was taken off (17 Dec 2026)
   var rush = $("x-rush").checked ? R.rush : 0, slope = $("x-slope").checked ? R.slope : 0;
+  var permit = $("x-permit").checked ? R.permit : 0, t24 = $("x-t24").checked ? R.t24 : 0, add = rush + slope + permit + t24;
   $("depth-say").textContent = deep ? "Bearing walls, beams or roof framing change." : "Layout and finishes. The structure mostly stays.";
   var n1 = num("new1"), n2 = num("new2"), r1 = num("rem1"), r2 = num("rem2"), nw = n1 + n2, rm = r1 + r2, low, high, call = false;
   {
     // a light remodel with no new construction: $3 a foot, never under $4,000 (his words, below)
     var t = !nw && rm && !deep ? Math.max(R.lightBase, rm * R.perLight)
       : R.base + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
-    low = round250(t) + rush + slope; high = round250(t * (1 + R.spread / 100)) + rush + slope;
+    low = round250(t) + add; high = round250(t * (1 + R.spread / 100)) + add;
     call = nw > R.callNew || rm > R.callRemodel;
   }
   if (call) {
     $("price").textContent = "Let's talk";
     $("sub").innerHTML = '<span class="rp-call">A job this size is priced by hand.</span> Call <a href="tel:+19498006106">949.800.6106</a> or send it below.';
   } else if (!nw && !rm) {
-    $("price").textContent = "From " + money(Math.min(R.base, R.lightBase) + rush + slope);
+    $("price").textContent = "From " + money(Math.min(R.base, R.lightBase) + add);
     $("sub").textContent = "Add the square footage to see the fee.";
   } else {
     $("price").textContent = low === high ? money(low) : money(low) + " to " + money(high);
@@ -165,6 +170,8 @@ function work() {
   if (rm) body.push(deep ? "Structural remodel" : "Light remodel");
   if (rush) body.push("Expedite");
   if (slope) body.push("On a slope, with retaining");
+  if (permit) body.push("Permitting services");
+  if (t24) body.push("Title 24 energy report");
   body.push("Rough fee shown: " + $("price").textContent, "", "Description: ", "", "Photos or plans attached: ");
   $("send").href = "mailto:projects@plansman.com?subject=" + encodeURIComponent("Rough pricing request") + "&body=" + encodeURIComponent(body.join("\n"));
 }
