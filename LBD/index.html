@@ -174,18 +174,16 @@ function work() {
   if (t24) inc.push("Title 24 energy report");
   if (slope) inc.push("Design for the sloped site and its retaining");
   if (rush) inc.push("Expedited schedule");
+  // short and grouped ("I don't need it to be like the actual contract ... combine the things that are similar into a shorter list")
   var exc = [];
-  if (!permit) exc.push("Permitting, unless added above");
-  if (!t24) exc.push("Title 24 energy report, unless added above");
-  exc.push("Other engineers and consultants: civil, soils, survey, electrical, mechanical, plumbing, landscape, fire sprinkler",
-    "City and permit fees, including business licenses",
-    "More than one site visit, and visits to the city in person",
-    "Plans beyond this scope of work, including sets for an HOA",
-    "Permitting work that was built without a permit",
-    "Printing, scanning and shipping",
-    "Construction administration: submittals and site observation",
-    "Managing other professionals on the project",
-    "Stamped and signed letters");
+  if (!permit && !t24) exc.push("Permitting and Title 24, unless added above");
+  else if (!permit) exc.push("Permitting, unless added above");
+  else if (!t24) exc.push("Title 24, unless added above");
+  exc.push("Other engineers and consultants: civil, soils, survey, mechanical, electrical, plumbing",
+    "City and permit fees",
+    "Extra site visits, construction administration and project management",
+    "Work outside this scope: HOA sets, unpermitted work, stamped letters",
+    "Printing and shipping");
   function fill(id, a) { var u = $(id); u.textContent = ""; a.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; u.appendChild(li); }); }
   fill("inc", inc); fill("exc", exc);
   var body = ["Project address: ", "", "Job: " + (nw && rm ? "Remodel and new construction" : nw ? "New construction" : "Remodel")];
