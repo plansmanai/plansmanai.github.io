@@ -124,14 +124,15 @@ var RATES = {
   slope: 1500,       // on a slope and involves any retaining ("an additional $1,500 as well")
   permit: 1000,      // permitting services ("permitting services for $1,000")
   t24: 400,          // Title 24 ("Title 24 for $400")
-  perNew: 5,         // per square foot of new construction, either floor
-  perStruct: 5,      // per remodeled square foot, structural
+  perNew: 5,         // per square foot of new construction, first floor
+  perNew2: 6,        // per square foot of new construction, second floor ("Let's make the 2nd story work $6/sqft")
+  perStruct: 6,      // per remodeled square foot, structural
   perLight: 3,       // per remodeled square foot, light
   spread: 15,        // the width of the range shown, percent: half below the figure, half above (0 = one number)
   callNew: 1500,     // above this many new square feet: call
   callRemodel: 3000  // above this many remodeled square feet: call
 };
-var NAMES = { base: "Starting fee", lightBase: "Minimum, light remodel only", rush: "Expedite", slope: "Slope with retaining", permit: "Permitting", t24: "Title 24", perNew: "$ per new sq ft", perStruct: "$ per sq ft, structural remodel",
+var NAMES = { base: "Starting fee", lightBase: "Minimum, light remodel only", rush: "Expedite", slope: "Slope with retaining", permit: "Permitting", t24: "Title 24", perNew: "$ per new sq ft, first floor", perNew2: "$ per new sq ft, second floor", perStruct: "$ per sq ft, structural remodel",
   perLight: "$ per sq ft, light remodel", spread: "Range, percent", callNew: "Call above new sq ft", callRemodel: "Call above remodel sq ft" };
 var R = Object.assign({}, RATES);
 function $(id) { return document.getElementById(id); }
@@ -149,7 +150,7 @@ function work() {
   {
     // a light remodel with no new construction: $3 a foot, never under $4,000 (his words, below)
     var t = !nw && rm && !deep ? Math.max(R.lightBase, rm * R.perLight)
-      : R.base + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
+      : R.base + n1 * R.perNew + n2 * R.perNew2 + rm * (deep ? R.perStruct : R.perLight);
     // the figure is the MIDDLE: half the spread below, half above ("7.5% below what you calculated, 7.5% above"); the low end never goes under the floor
     var floor = !nw && rm && !deep ? R.lightBase : R.base, half = R.spread / 200;
     low = Math.max(floor, round250(t * (1 - half))) + add; high = round250(t * (1 + half)) + add;
@@ -207,16 +208,16 @@ Array.prototype.forEach.call(document.querySelectorAll(".rp-plus"), function (b)
 
 // #tune: the numbers as boxes, kept on this device only
 if (location.hash === "#tune") {
-  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates5") || "{}")); } catch (e) {}
+  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates6") || "{}")); } catch (e) {}
   var box = $("tune"); box.hidden = false;
   Object.keys(RATES).forEach(function (k) {
     var l = document.createElement("label"), i = document.createElement("input");
     l.textContent = NAMES[k]; i.inputMode = "decimal"; i.value = R[k];
-    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates5", JSON.stringify(R)); work(); } });
+    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates6", JSON.stringify(R)); work(); } });
     l.appendChild(i); box.appendChild(l);
   });
   var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Back to the page's numbers"; b.style.gridColumn = "1 / -1";
-  b.onclick = function () { localStorage.removeItem("rp-rates5"); location.reload(); }; box.appendChild(b);
+  b.onclick = function () { localStorage.removeItem("rp-rates6"); location.reload(); }; box.appendChild(b);
 }
 // the fee bar sits right under the header, whatever height the header is
 function place() { $("top-fee").style.top = document.querySelector(".top").offsetHeight + "px"; }
