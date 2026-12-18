@@ -122,8 +122,8 @@ var RATES = {
   slope: 1500,       // on a slope and involves any retaining ("an additional $1,500 as well")
   permit: 1000,      // permitting services ("permitting services for $1,000")
   t24: 400,          // Title 24 ("Title 24 for $400")
-  perNew: 6,         // per square foot of new construction, either floor
-  perStruct: 6,      // per remodeled square foot, structural
+  perNew: 5,         // per square foot of new construction, either floor
+  perStruct: 5,      // per remodeled square foot, structural
   perLight: 3,       // per remodeled square foot, light
   spread: 15,        // the width of the range shown, percent: half below the figure, half above (0 = one number)
   callNew: 1500,     // above this many new square feet: call
@@ -185,16 +185,16 @@ Array.prototype.forEach.call(document.querySelectorAll(".rp-plus"), function (b)
 
 // #tune: the numbers as boxes, kept on this device only
 if (location.hash === "#tune") {
-  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates4") || "{}")); } catch (e) {}
+  try { Object.assign(R, JSON.parse(localStorage.getItem("rp-rates5") || "{}")); } catch (e) {}
   var box = $("tune"); box.hidden = false;
   Object.keys(RATES).forEach(function (k) {
     var l = document.createElement("label"), i = document.createElement("input");
     l.textContent = NAMES[k]; i.inputMode = "decimal"; i.value = R[k];
-    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates4", JSON.stringify(R)); work(); } });
+    i.addEventListener("input", function () { var v = parseFloat(i.value); if (isFinite(v)) { R[k] = v; localStorage.setItem("rp-rates5", JSON.stringify(R)); work(); } });
     l.appendChild(i); box.appendChild(l);
   });
   var b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Back to the page's numbers"; b.style.gridColumn = "1 / -1";
-  b.onclick = function () { localStorage.removeItem("rp-rates4"); location.reload(); }; box.appendChild(b);
+  b.onclick = function () { localStorage.removeItem("rp-rates5"); location.reload(); }; box.appendChild(b);
 }
 // the fee bar sits right under the header, whatever height the header is
 function place() { $("top-fee").style.top = document.querySelector(".top").offsetHeight + "px"; }
