@@ -125,7 +125,7 @@ var RATES = {
   perNew: 6,         // per square foot of new construction, either floor
   perStruct: 6,      // per remodeled square foot, structural
   perLight: 3,       // per remodeled square foot, light
-  spread: 15,        // the range shown runs this many percent above the figure (0 = one number)
+  spread: 15,        // the width of the range shown, percent: half below the figure, half above (0 = one number)
   callNew: 1500,     // above this many new square feet: call
   callRemodel: 3000  // above this many remodeled square feet: call
 };
@@ -148,7 +148,9 @@ function work() {
     // a light remodel with no new construction: $3 a foot, never under $4,000 (his words, below)
     var t = !nw && rm && !deep ? Math.max(R.lightBase, rm * R.perLight)
       : R.base + nw * R.perNew + rm * (deep ? R.perStruct : R.perLight);
-    low = round250(t) + add; high = round250(t * (1 + R.spread / 100)) + add;
+    // the figure is the MIDDLE: half the spread below, half above ("7.5% below what you calculated, 7.5% above"); the low end never goes under the floor
+    var floor = !nw && rm && !deep ? R.lightBase : R.base, half = R.spread / 200;
+    low = Math.max(floor, round250(t * (1 - half))) + add; high = round250(t * (1 + half)) + add;
     call = nw > R.callNew || rm > R.callRemodel;
   }
   if (call) {
